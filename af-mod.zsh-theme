@@ -22,10 +22,10 @@ local suggest_color8="fg=5"
 
 local reset_color=%f
 
-local new_error_symbol="$emoji[x]%{ %}"  # ZSH and emoji are Not!!! Friends!!! but I'm making them play
+local new_error_symbol=x
 local old_error_symbol=$'\xA5'' '
 
-local new_success_symbol=$emoji[green_circle]
+local new_success_symbol=+
 local old_success_symbol=$'\xA5'
 
 local caret1=$'\xC8' # MacRoman
@@ -87,6 +87,11 @@ function realstrlen {
     local zero='%([BSUbfksu]|([FK]|){*})'
         local len=${#${(S%%)str//$~zero/}}
         echo $len
+}
+
+#replace ohmyzsh version
+function git_prompt_short_sha() {
+        echo  "[$(git rev-parse --short HEAD)]"
 }
 
 #Sometimes grabs (fetch) and i'm not sure why, regex is hard y'all
